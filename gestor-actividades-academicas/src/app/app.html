@@ -1,0 +1,136 @@
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
+<!-- * * * * * * * to get started with your project! * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+<!-- BARRA SUPERIOR -->
+ <!-- Muestra el título principal de la aplicación -->
+<mat-toolbar color="primary">
+  Gestor de actividades académicas
+</mat-toolbar>
+
+<main class="contenedor">
+
+  <!-- FORMULARIO PARA AGREGAR ACTIVIDADES -->
+  <mat-card>
+    <h2>Agregar actividad</h2>
+
+    <!-- Campo: Nombre de la actividad -->
+    <mat-form-field>
+      <input matInput placeholder="Nombre" [(ngModel)]="nuevaActividad.nombre">
+    </mat-form-field>
+
+    <!-- Campo: Materia -->
+    <mat-form-field>
+      <input matInput placeholder="Materia" [(ngModel)]="nuevaActividad.materia">
+    </mat-form-field>
+
+    <!-- Campo: Fecha -->
+    <mat-form-field>
+      <mat-label>Fecha de Entrega</mat-label>
+
+      <!-- [(ngModel)] enlaza la fecha al modelo -->
+      <!-- [min]="hoy" evita seleccionar fechas pasadas desde el calendario -->
+      <input matInput [matDatepicker]="picker" [(ngModel)]="nuevaActividad.fecha" [min]="hoy">
+      
+      <!-- Botón para abrir el calendario -->
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      
+      <!-- Calendario -->
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <!-- Campo: Prioridad -->
+    <mat-form-field>
+      <mat-select placeholder="Prioridad" [(ngModel)]="nuevaActividad.prioridad">
+        <mat-option value="alta">Alta</mat-option>
+        <mat-option value="media">Media</mat-option>
+        <mat-option value="baja">Baja</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Botón para agregar actividad -->
+    <button mat-raised-button color="primary" (click)="agregarActividad()">
+      Agregar
+    </button>
+  </mat-card>
+
+  <!-- RESUMEN -->
+  <mat-card>
+    <h2>Resumen</h2>
+
+    <!-- computed() calcula estos valores -->
+    <p>Total: {{ total() }}</p>
+    <p>Pendientes: {{ pendientes() }}</p>
+    <p>Completadas: {{ completadas() }}</p>
+  </mat-card>
+
+  <!-- FILTROS -->
+  <!-- Permite cambiar entre todas, pendientes o completadas -->
+  <mat-button-toggle-group
+    [value]="filtro()"
+    (change)="filtro.set($event.value)">
+
+    <mat-button-toggle value="todas">Todas</mat-button-toggle>
+    <mat-button-toggle value="pendientes">Pendientes</mat-button-toggle>
+    <mat-button-toggle value="completadas">Completadas</mat-button-toggle>  
+
+  </mat-button-toggle-group>
+
+  <!-- LISTA DE ACTIVIDADES -->
+  <mat-card>
+    <h2>Actividades</h2>
+
+    <!-- @for recorre la lista filtrada dinámicamente -->
+    @for (actividad of actividadesFiltradas(); track $index) {
+
+      <div class="actividad" [ngClass]="actividad.prioridad">
+
+        <!-- Checkbox para cambiar estado -->
+        <mat-checkbox
+          [checked]="actividad.estado"
+          (change)="toggleEstado(actividad)">
+        </mat-checkbox>
+
+        <!-- Información de la actividad -->
+        <div>
+          <strong>{{ actividad.nombre }}</strong>
+          <p>{{ actividad.materia }}</p>
+
+          <!-- Formato de fecha -->
+          <p>{{ actividad.fecha | date:'dd/MM/yyyy' }}</p>
+          <p>Prioridad: {{ actividad.prioridad }}</p>
+        </div>
+
+        <!-- Botón eliminar -->
+        <button mat-button color="warn" (click)="eliminar(actividad)">
+          Eliminar
+        </button>
+
+      </div>
+    } @empty {
+
+    <!-- Mensaje cuando no hay actividades  -->
+    <p class="mensaje-vacio">
+      No hay ninguna actividad por el momento
+    </p>
+
+    }
+
+  </mat-card>
+
+</main>
+
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+<router-outlet />

@@ -1,0 +1,57 @@
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+  justify-items: center;
+}
+
+/* TARJETAS */
+mat-card {
+  padding: 15px;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* GRUPO DE FILTROS */
+mat-button-toggle-group {
+  display: inline-flex;
+  justify-content: center;
+} 
+
+/* BARRA SUPERIOR */
+mat-toolbar {
+  justify-content: center;
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+  background-color: rgb(208, 242, 210);
+}
+
+/* FONDO GENERAL */
+main {
+  background-color: rgb(223, 231, 226);
+}
+
+/* TARJETA DE ACTIVIDAD */
+.actividad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* COLORES POR PRIORIDAD */
+.alta {
+  background-color: #e17878;
+}
+
+.media {
+  background-color: #f2e0a6;
+}
+
+.baja {
+  background-color: #c3eccc;
+}
